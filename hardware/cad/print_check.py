@@ -164,7 +164,7 @@ def support_analysis(tris):
                 grown = frontier.copy()
                 grown[1:, :] |= frontier[:-1, :]; grown[:-1, :] |= frontier[1:, :]
                 grown[:, 1:] |= frontier[:, :-1]; grown[:, :-1] |= frontier[:, 1:]
-                newly = grown & ~np.isfinite(dist) if False else grown & (dist == np.inf)
+                newly = grown & (dist == np.inf)
                 dist[newly] = d
                 frontier = grown
             dmax = float(np.nanmax(np.where(mask, dist, 0)))

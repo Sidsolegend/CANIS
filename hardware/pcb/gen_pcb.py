@@ -2,7 +2,7 @@
 #   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 gen_pcb.py
 # Builds canis_main.kicad_pcb (outline, parts, nets, labels, project file). Routing is done by route.py.
 # Everything is through-hole so it can be hand soldered. The ESP32 DevKit plugs into two 1x15 sockets.
-import sys, os, json
+import os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 import pcbnew
 
@@ -32,7 +32,7 @@ def P(x, y):
 REFS = {}
 
 
-def part(ref, lib, name, x, y, rot=0, value='', pads=None, side_top=True):
+def part(ref, lib, name, x, y, rot=0, value='', pads=None):
     fp = pcbnew.FootprintLoad(FPL + lib + '.pretty', name)
     if fp is None:
         raise SystemExit('missing footprint %s:%s' % (lib, name))

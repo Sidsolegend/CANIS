@@ -2,7 +2,7 @@
 # CANIS_Core.ino, the L298N module header and LM2596 pinouts, diode/LED/cap polarity, single-pad nets. Run from hardware/pcb with
 # KiCad's Python:  .../Python.framework/Versions/3.9/bin/python3 check_netlist.py
 
-import pcbnew, re, collections, sys
+import pcbnew, re, collections
 b = pcbnew.LoadBoard('canis_main.kicad_pcb')
 pn = {}   # (ref,pad)->net
 nets = collections.defaultdict(list)
