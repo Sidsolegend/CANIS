@@ -302,7 +302,7 @@ Old firmware ignores unknown headers, so this is backward compatible.
 
 ### 5.3 ESP32 rule (LAW)
 The first `Quiet-Seq` seen after boot is only a **baseline**. A later, larger value with `0 <= Age <= CANIS_BARK_MAX_AGE_S`
-calls `reward("quiet after barking")`, which keeps its normal cooldown, daily cap, jam handling and observe-only
+calls `reward("quiet after barking")`, which keeps its normal cooldown, per-boot cap, jam handling and observe-only
 suppression. A larger value with an older age is ignored. Disable with `CANIS_BARK_REWARD_ENABLED 0` (do this
 during the study's baseline week so that no contingency is active).
 
