@@ -177,7 +177,7 @@ have different addresses, so one bus carries both.
 
 - Add **4.7 kΩ pull-ups** to 3V3 on SDA and SCL if neither breakout already has
   them (most VL53LX/IMU breakouts do - check before adding a second pair).
-- The ToF is the **safety** range signal; the camera only *gates* which ToF
+- **Not fitted on the current robot** (`docs/SAFETY.md`, Layer 3). In the design, the ToF is the **safety** range signal; the camera only *gates* which ToF
   return is "the dog" vs a wall. Keep its aperture clear and forward-facing.
 - Heading sign convention (contract §1.1): `heading_deg` is **clockwise-positive**
   in `[0, 360)`; `odom_omega` is **+ for counter-clockwise / left turn**. The

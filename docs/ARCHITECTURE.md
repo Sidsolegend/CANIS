@@ -289,7 +289,7 @@ flowchart TB
     subgraph B["B - esp32cam_stream"]
         B1["ESP32-CAM OV2640<br/>MJPEG @ :81/stream"]
         B2["off-board Pi pulls frames over WiFi<br/>detect_yolo.py (same guards, frame SOURCE swapped)"]
-        B1 -. "WiFi (flaky - safety stays on onboard ToF)" .-> B2
+        B1 -. "WiFi (flaky - stream lost: no motion toward the dog)" .-> B2
     end
     subgraph C["C - fixed_room"]
         C1["fixed room camera → off-board Pi"]
