@@ -19,7 +19,7 @@ My Goldendoodle, Shifu, is afraid of moving objects. He also barks for attention
 - **Bark detection.** A DJI Mic 3 connects to the Pi over Bluetooth. After a bark, the robot waits for five seconds of quiet and then drops a treat. A dead or muted microphone is treated as "not quiet", so a failure never rewards the wrong thing.
 - **Treat dispenser.** A servo-driven gate on an Arduino Uno, with a short tone before each treat so the sound predicts food. There is a cooldown between treats and a daily cap.
 - **Dashboard.** A Flask app on the Pi shows live state, keeps an event log and exports CSV files for the study.
-- **Safety layer.** The Arduino stops the motors if it hasn't heard from the ESP32 for one second, so a crashed program or a loose wire ends with a stopped robot. A single exposure setting decides how much motion is allowed at all. It starts at zero.
+- **Safety layer.** The Arduino stops the motors if it hasn't heard from the ESP32 for one second, so a crashed program or a loose wire ends with a stopped robot. An exposure setting, zero at boot, gates the closed-loop drive. `PLAY` does not check it: it moves only when I select that mode.
 - **Closed-loop drive.** The N20 motors have encoders (754 counts per wheel turn, about 0.18 mm per count). A per-wheel speed controller matches the two wheels, and a control-barrier-function safety filter sits between the controller and the motors: it only removes motion towards Shifu, never adds it, so the robot never closes inside a 60 cm comfort distance. Top speed is capped at 0.35 m/s. Both have been run on the robot.
 
 ## How it was built
