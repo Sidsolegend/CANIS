@@ -90,7 +90,7 @@ audio/                   bark detection (Pi)
 dashboard/               Flask dashboard and event log (Pi)
 control/                 closed-loop controller and safety filter
 study/                   study protocol and the analysis script
-tests/                   118 tests, no hardware needed
+tests/                   127 tests, no hardware needed
 hardware/                wiring, bring-up guides, CAD, STL files
 docs/                    architecture, safety, interfaces, build story, known issues
 prototypes/              early test sketches from before the current firmware
@@ -130,7 +130,7 @@ What has been run:
 - The bark loop works end to end: a bark, five seconds of quiet, then a treat. In the live test there were no false positives.
 - Encoder test: 754 counts per wheel turn, measured over 10 hand turns with 4x decoding. That fits a 3-pulse encoder on a 63:1 gearbox (3 x 63 x 4 = 756).
 - Mobile drive with the closed-loop controller and the safety filter has been tested on the robot, with Shifu in the room.
-- 118 automated tests pass.
+- 127 automated tests pass.
 
 The trial with Shifu:
 - Week 1 was stationary acclimation: treats on, no motion, sessions growing from 15 to 60 minutes a day. He was scared of the robot the first time and got used to it over these sessions.
