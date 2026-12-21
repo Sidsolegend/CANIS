@@ -20,7 +20,7 @@ EVENT SCHEMA (one JSON object per line, append-only):
     state_transition  {from, to, arousal}                 ESP32 state changed
     treat_dispensed   {reward_count}                      reward counter ticked up
     dispenser_jam     {jam_count}                         jam counter ticked up
-    zone_seen         {zone}                              vision POSTed a sighting
+    zone_seen         {zone, + any /detect extras}        vision POSTed a sighting
                                                           (~1 Hz while the dog is
                                                           visible; episodes are
                                                           reconstructed by gap)

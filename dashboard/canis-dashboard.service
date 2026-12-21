@@ -11,7 +11,8 @@
 #           process can no longer write outside its own directory.
 #
 # Install on the Pi:
-#   python3 -m pip install --user waitress          # or: sudo apt install python3-waitress
+#   sudo apt install -y python3-flask python3-waitress
+#   sudo mkdir -p /etc/canis
 #   sudo cp ~/dashboard/canis-dashboard.service /etc/systemd/system/
 #   printf 'CANIS_TOKEN=%s\n' "$(openssl rand -hex 16)" | sudo tee /etc/canis/dashboard.env
 #   sudo chmod 600 /etc/canis/dashboard.env

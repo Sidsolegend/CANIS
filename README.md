@@ -101,6 +101,7 @@ prototypes/              early test sketches from before the current firmware
 Run the tests (no hardware needed):
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install pytest numpy -r dashboard/requirements.txt
 python3 -m pytest tests/ -q
 ```
@@ -108,18 +109,37 @@ python3 -m pytest tests/ -q
 Run the dashboard on the Pi:
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 cd dashboard
 pip install -r requirements.txt
-export CANIS_TOKEN=$(openssl rand -hex 16)   # shared secret, also set in arduino_secrets.h
-python3 app.py                                # listens on port 5000
+export CANIS_TOKEN=$(openssl rand -hex 16)
+echo $CANIS_TOKEN
+python3 app.py
 ```
 
-Flash the firmware: copy `CANIS_Core/arduino_secrets.h.example` to `CANIS_Core/arduino_secrets.h` and fill in your WiFi details, the Pi's address and the token. That file is git-ignored. Then flash `CANIS_Core` to the ESP32 (115200 baud) and `Treat_Dispenser_CANIS` to the Uno (9600 baud).
+The token is a shared secret: the firmware, vision and bark steps below need the same value. The page is at `http://localhost:5000`. On a Mac, AirPlay already uses port 5000, so replace the last command with `python3 -m flask --app app run --port 5055` and open `http://localhost:5055`.
 
-Start vision and bark detection on the Pi. Setup commands are at the top of each file.
+Flash the firmware: copy `CANIS_Core/arduino_secrets.h.example` to `CANIS_Core/arduino_secrets.h` and fill in your WiFi details, the Pi's address and the token. That file is git-ignored. In `canis_config.h`, set `CANIS_WIFI_STATIC_IP` to `""` (DHCP) or to a free address on your own network. Then flash `CANIS_Core` to the ESP32 (115200 baud) and `Treat_Dispenser_CANIS` to the Uno (9600 baud).
 
 ```bash
-python3 vision/detect_yolo.py --zone kitchen
+arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index
+arduino-cli core install arduino:avr esp32:esp32@3.3.12
+arduino-cli lib install Servo
+arduino-cli compile --upload -p <ESP32 port> --fqbn esp32:esp32:esp32 CANIS_Core
+arduino-cli compile --upload -p <Uno port> --fqbn arduino:avr:uno Treat_Dispenser_CANIS
+```
+
+Start vision and bark detection on the Pi, each in its own terminal. Setup commands are at the top of each file.
+
+```bash
+export CANIS_TOKEN=<dashboard token>
+cd vision
+python3 detect_yolo.py --zone kitchen
+```
+
+```bash
+export CANIS_TOKEN=<dashboard token>
 python3 audio/detect_bark.py --bt-mac <microphone address>
 ```
 

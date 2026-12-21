@@ -20,6 +20,7 @@
 #
 # Install on the Pi:
 #   sudo cp ~/vision/canis-detect.service /etc/systemd/system/
+#   sudo mkdir -p /etc/canis
 #   sudo tee /etc/canis/detect.env >/dev/null <<'EOF'
 #   CANIS_TOKEN=<same hex string as the dashboard>
 #   CANIS_DETECT_URL=http://127.0.0.1:5000/detect

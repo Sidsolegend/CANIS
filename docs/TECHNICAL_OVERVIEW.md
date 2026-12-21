@@ -6,8 +6,8 @@ CANIS is an autonomous, treat-dispensing behaviour robot for a single dog. This
 document describes the system as built: the three-processor architecture, the
 real-time control loop, the perception and state-machine stack, the actuation and
 safety design, and the behaviour modes. Tunables cited are the shipped defaults from
-`optimized/canis_config.h` (the single source of truth); the dashboard mirror is
-`optimized/dashboard/canis_config.py`, kept in numeric sync by a parity test and, at
+`canis_config.h` (the single source of truth); the dashboard mirror is
+`dashboard/canis_config.py`, kept in numeric sync by a parity test and, at
 runtime, by the ESP32 POSTing its live config to the Pi so the dashboard shows
 firmware truth rather than a hand-copied guess.
 
