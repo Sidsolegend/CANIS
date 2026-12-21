@@ -207,8 +207,8 @@ The important design decision was what a dead microphone looks like. A muted or 
 
 With the 6 x AA pack running the motors and a small power bank running the electronics, I flashed a test build that boots straight into `PLAY` and put the robot on the floor. It sat still for the first minute, which is the sensor warm-up, and then roamed around without crashing. The motors run at different speeds, so it drifts. The dispenser servo twitched when I switched the motor pack off.
 
-While preparing the encoder bring-up I also found that the firmware with mobile mode enabled did not compile at all: a variable was used before it was declared. That was a one-line fix, and both builds compile now. The mobile code itself has still never run on the robot.
+While preparing the encoder bring-up I also found that the firmware with mobile mode enabled did not compile at all: a variable was used before it was declared. That was a one-line fix, and both builds compile now. At that point the mobile code itself had never run on the robot.
 
 ## What is still open
 
-The full list is in [KNOWN_ISSUES.md](KNOWN_ISSUES.md). The main items are measuring the encoders' counts per turn, correcting the wheel settings in the config, tuning the bark detector on more recordings, and running the study.
+The full list is in [KNOWN_ISSUES.md](KNOWN_ISSUES.md). The main items are correcting the wheel settings in this repo's config, tuning the bark detector on more recordings, and running the pre-registered study.

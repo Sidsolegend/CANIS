@@ -263,9 +263,8 @@ flowchart TB
     end
 ```
 
-**Stationary is the shipped default** and is what runs the conditioning study
-this week - no encoder motors required. **Mobile** activates only once the
-encoder gearmotors are wired in and the flag is flipped; the compile guard
+**Stationary is the shipped default** and needs no encoder motors. **Mobile**
+needs the encoder gearmotors and the flag flipped; the compile guard
 `CANIS_MOBILE_ENABLED && !CANIS_NEVER_APPROACH → #error` forbids a mobile build
 that could drive at the dog. Full semantics: `INTERFACE_CONTRACT.md` §4.
 
