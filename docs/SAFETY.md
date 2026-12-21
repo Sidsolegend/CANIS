@@ -148,6 +148,14 @@ has nothing to gate. It **ADDS** to the stack - it removes nothing above it, and
 it is compile-guarded to require `CANIS_NEVER_APPROACH = 1` (a `#error` fails the
 mobile build otherwise), so it can only ever add conservatism.
 
+**As built: no ToF sensor.** The ToF range described in this layer is the design.
+The robot does not have the sensor, and `readTofM()` in `CANIS_Core.ino` always
+returns the `-1.0` no-data value. Two things follow:
+- The Pi's distance to the dog comes from the camera estimate (`distance_m`) alone.
+- The firmware clamp treats a missing range as "at the boundary", so it blocks all
+  forward motion while the dog is detected. If the camera misses him, neither
+  the clamp nor the camera estimate knows where he is.
+
 The discrete never-approach rule (§0.3, `[OPT-8]`) forbids *forward motion below
 exposure 2*. This layer generalizes it into a continuous, measured guarantee: the
 robot→dog distance `d_rd` can never drop below the dog's adaptive comfort margin
@@ -201,17 +209,16 @@ formats: `docs/INTERFACE_CONTRACT.md`; controller: `control/`.
   `CANIS_MOTION_CMD_TTL_MS` (600 ms), the Uno watchdog backstops at 1 s.
 
 ### 3.4 Camera-architecture failure modes (A / B / C)
-The barrier's **safety** signal is always the ONBOARD ToF; the camera only
-supplies dog IDENTITY/bearing (which ToF return is "the dog"). This split is
-deliberate so the perception choice can never weaken the certificate - it
-resolves `SAFE_MOTION_CBF_SPEC.md` §9 open decision #1: identity sensor = **YOLO**
-(`detect_yolo.py`), the barrier keys off **ToF distance**, so the two are
-independent. Camera architecture is one switch, `CANIS_CAMERA_MODE`:
+In the design, the barrier's **safety** signal is an onboard ToF and the camera only
+supplies dog IDENTITY/bearing (which ToF return is "the dog"), so the two are
+independent (`SAFE_MOTION_CBF_SPEC.md` §9, open decision #1). As built there is no
+ToF: the camera (**YOLO**, `detect_yolo.py`) supplies identity, bearing **and**
+distance, so they are not independent. Camera architecture is one switch, `CANIS_CAMERA_MODE`:
 
 | Mode | Camera path | New failure mode | Fail-safe |
 |---|---|---|---|
 | **A** `onboard` | camera on the Pi (CSI/USB) | camera read fail / frozen frame | `[OPT-6b]`/`[OPT-13]` reopen; vision goes silent → grace → no distance-reducing motion |
-| **B** `esp32cam_stream` | ESP32-CAM MJPEG → off-board Pi over **WiFi** | stream drop / stall / brownout / latency | a stalled stream is treated as a failed camera read (reconnect); **safety stays on the onboard ToF**, only identity/bearing rides the stream; if the motion command then goes stale → **STOP** (motion-cmd TTL watchdog) |
+| **B** `esp32cam_stream` | ESP32-CAM MJPEG → off-board Pi over **WiFi** | stream drop / stall / brownout / latency | a stalled stream is treated as a failed camera read (reconnect); as built, distance rides the stream too, so losing it means distance unknown → no distance-reducing motion; if the motion command then goes stale → **STOP** (motion-cmd TTL watchdog) |
 | **C** `fixed_room` | fixed room camera → off-board Pi; a DICT_4X4_50 marker (`CANIS_ROBOT_MARKER_ID`=17) localizes the robot, YOLO finds the dog | **WiFi** stream drop; robot roams out of the fixed camera's view (marker lost) | marker lost → robot pose unknown → `distance_m` null → barrier evaluated at the boundary → no distance-reducing motion; stale motion cmd → **STOP** |
 
 In modes B and C the Pi is off-board, so the drive command itself rides **WiFi** - a new dependency the stationary/onboard build does not have. A dropped link is

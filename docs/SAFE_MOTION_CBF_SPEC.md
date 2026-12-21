@@ -1,8 +1,10 @@
 # CANIS - Formal Safe-Motion Layer (Control-Barrier-Function spec)
 
 **Status:** SPEC - Pi-side software implemented (`control/`,
-`--selftest` passing), hardware bring-up pending (encoder gearmotors to be wired;
-`CANIS_MOBILE_ENABLED` still `0` by default). This document specifies the
+`--selftest` passing), encoder gearmotors wired, and the controller and filter
+tested on the robot; `CANIS_MOBILE_ENABLED` is still `0` in this repo. The ToF and
+IMU below are design only: the firmware reads neither, so distance comes from the
+camera estimate and heading from the encoders (`docs/SAFETY.md`, Layer 3). This document specifies the
 *upgrade* that turns CANIS's existing discrete "never-approach" welfare rule into
 a **formally certified** safe-motion layer, enabled by the new wheel-encoder
 drivetrain. Open decision #1 (identity sensor) is now **resolved** (§9).
