@@ -23,6 +23,8 @@ _STUBS = r'''
 #include <cctype>
 #include <string>
 #include "canis_config.h"
+#undef CANIS_MOBILE_ENABLED
+#define CANIS_MOBILE_ENABLED 0   // the word-command drive is what this test covers
 unsigned long clockMs = 0;
 unsigned long millis() { return clockMs; }
 struct Port {

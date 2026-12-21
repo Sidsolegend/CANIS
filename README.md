@@ -113,15 +113,19 @@ python3 -m venv .venv && source .venv/bin/activate
 cd dashboard
 pip install -r requirements.txt
 export CANIS_TOKEN=$(openssl rand -hex 16)
+# shared secret, also set in arduino_secrets.h and the vision and bark terminals
 echo $CANIS_TOKEN
+# listens on port 5000
 python3 app.py
+# on a Mac, where AirPlay holds port 5000, use 5055 instead
+python3 -m flask --app app run --port 5055
 ```
 
-The token is a shared secret: the firmware, vision and bark steps below need the same value. The page is at `http://localhost:5000`. On a Mac, AirPlay already uses port 5000, so replace the last command with `python3 -m flask --app app run --port 5055` and open `http://localhost:5055`.
-
-Flash the firmware: copy `CANIS_Core/arduino_secrets.h.example` to `CANIS_Core/arduino_secrets.h` and fill in your WiFi details, the Pi's address and the token. That file is git-ignored. In `canis_config.h`, set `CANIS_WIFI_STATIC_IP` to `""` (DHCP) or to a free address on your own network. Then flash `CANIS_Core` to the ESP32 (115200 baud) and `Treat_Dispenser_CANIS` to the Uno (9600 baud).
+Flash the firmware: copy `CANIS_Core/arduino_secrets.h.example` to `CANIS_Core/arduino_secrets.h` and fill in your WiFi details, the Pi's address and the token. That file is git-ignored. Then flash `CANIS_Core` to the ESP32 (115200 baud) and `Treat_Dispenser_CANIS` to the Uno (9600 baud).
 
 ```bash
+# use DHCP instead of the fixed address from my home network
+perl -pi -e 's/192\.168\.86\.15//' canis_config.h
 arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core update-index
 arduino-cli core install arduino:avr esp32:esp32@3.3.12
@@ -130,7 +134,7 @@ arduino-cli compile --upload -p <ESP32 port> --fqbn esp32:esp32:esp32 CANIS_Core
 arduino-cli compile --upload -p <Uno port> --fqbn arduino:avr:uno Treat_Dispenser_CANIS
 ```
 
-Start vision and bark detection on the Pi, each in its own terminal. Setup commands are at the top of each file.
+Start vision and bark detection on the Pi. Setup commands are at the top of each file.
 
 ```bash
 export CANIS_TOKEN=<dashboard token>
