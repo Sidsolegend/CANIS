@@ -1,19 +1,20 @@
 # Known issues and limits
 
-Last updated 11 October 2026. This is what I know is wrong or unfinished, grouped by where it bites. Where a number comes from a config value, the file and line are given.
+This is what I know is wrong or unfinished, grouped by where it bites. Where a number comes from a config value, the file and line are given.
 
 ## Welfare
 
-- **Motion can frighten a dog who is afraid of moving objects.** Shifu is exactly that dog. The mitigations are in code: the robot never drives towards him (`CANIS_NEVER_APPROACH`, `canis_config.h:170`), mobile drive is off (`CANIS_MOBILE_ENABLED 0`, line 233), and I supervise every run. They reduce the risk. They do not remove it.
+- **Motion can frighten a dog who is afraid of moving objects.** Shifu is exactly that dog. The mitigations are in code: the robot never drives towards him (`CANIS_NEVER_APPROACH`, `canis_config.h:170`), mobile drive is off in this repo's config (`CANIS_MOBILE_ENABLED 0`, line 233), and I supervise every run. They reduce the risk. They do not remove it.
 - **`PLAY` may over-excite him.** A robot that backs away from a dog can read as a chase. Watching for excitement, as well as fear, is on me.
 - **The marker tone without a treat would weaken the conditioning.** The firmware goes silent when a treat jams or the hopper is empty, but the jam sensor is not installed, so a jam is not actually detected yet.
 - **The `GUARD` buzzer cue could itself be unpleasant to him.** It is a short, mild tone. If I see a fear response to it, the cue gets redesigned.
 
 ## Drive and power
 
-- **The two motors run at different speeds.** The left one is stiffer, and with no feedback the robot drifts and keeps turning. The encoders are wired but I have not measured their counts per turn.
-- **The encoder and wheel settings still describe the old robot.** `CANIS_ENC_COUNTS_PER_REV` is 1320 (line 255), which assumes a different motor. `CANIS_WHEEL_DIAMETER_MM` is 65 and `CANIS_WHEEL_BASE_MM` is 140 (lines 257 and 258). The robot has 43 mm wheels and a 165 mm track. These must be corrected before mobile mode is ever enabled.
-- **The closed-loop controller and safety filter have never run on the robot.** The code and its tests are written, and the whole path is switched off.
+- **The two motors run at different speeds.** The left one is stiffer, and with no feedback the robot drifts and keeps turning. `PLAY` in this repo's config still drives without feedback. The closed-loop controller matches the two wheels, but it is switched off here.
+- **The encoder and wheel settings in this repo still describe the old robot.** `CANIS_ENC_COUNTS_PER_REV` is 1320 (line 255), which assumes a different motor. I measured 754 counts per wheel turn, over 10 hand turns. `CANIS_WHEEL_DIAMETER_MM` is 65 and `CANIS_WHEEL_BASE_MM` is 140 (lines 257 and 258). The robot has 43 mm wheels and a 165 mm track. The robot runs with the measured values. The config here must be corrected before mobile mode is enabled from it.
+- **The closed-loop controller and safety filter are switched off in this repo.** I have tested them on the robot, with Shifu in the room, but the config here does not match that build, and the repo holds no logs from those runs.
+- **The latest `PLAY` change has not run on the robot.** It makes the robot check the camera result between moves while it wanders. It compiles and passes a test on a computer, nothing more.
 - **Motor load is unmeasured.** The N20 motors drive a robot of about 2 kg through the L298N, which drops roughly 2 V, from a 6 x AA pack. It rolls on a smooth floor. I have not measured current or checked it on carpet.
 - **No rear sensor.** `PLAY` backs away from the dog without being able to see behind it.
 
@@ -43,6 +44,7 @@ Last updated 11 October 2026. This is what I know is wrong or unfinished, groupe
 
 ## Study
 
-- **The study has not started.** There are no results. The protocol is a draft, and it should be committed with a date before the first baseline session so it counts as pre-registration.
+- **The two-week trial is not evidence that the robot works.** Treats earned rose by about 25% from day 1 to day 7 of the second week, but there was no control, so Shifu may simply have got used to the robot. Treats are counted when they are sent, not when they drop. The raw session logs are not in this repo.
+- **The pre-registered study has not started.** The protocol is a draft, and it should be committed with a date before the first baseline session so it counts as pre-registration.
 - **The baseline week has to run with the bark reward off** (`CANIS_BARK_REWARD_ENABLED 0`, `canis_config.h:197`). It is currently on.
 - **It is one dog in one home with one owner.** Nothing from it generalises.
