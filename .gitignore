@@ -6,9 +6,13 @@ CANIS_Core/build/
 CANIS_Core/CameraWebServer/
 
 # Python
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Dashboard event log (written at run time)
+dashboard/logs/
 
 # macOS
 .DS_Store
