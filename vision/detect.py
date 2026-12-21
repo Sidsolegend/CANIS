@@ -113,7 +113,7 @@ class Poster(threading.Thread):
         self.url = url
         self.token = token
         self.q = queue.Queue(maxsize=1)
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def send(self, zone):
         """Non-blocking hand-off; coalesce by dropping the stale pending item."""
@@ -130,7 +130,7 @@ class Poster(threading.Thread):
                 pass
 
     def run(self):
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             try:
                 zone = self.q.get(timeout=0.5)
             except queue.Empty:
@@ -151,11 +151,11 @@ class Poster(threading.Thread):
                 print(f"POST rejected ({e.code}): bad/missing token (set --token).")
             else:
                 print(f"POST HTTP error ({e.code}).")
-        except urllib.error.URLError as e:
+        except OSError as e:          # URLError, timeout, dropped connection
             print(f"POST failed ({e}). Is the dashboard running?")
 
     def stop(self):
-        self._stop.set()
+        self._stop_event.set()
 
 
 def is_sharp(gray):
