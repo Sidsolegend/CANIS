@@ -5,9 +5,12 @@ living in the author's home. Known relevant trait: **fear of moving objects**.
 **Investigator:** the owner (sole). No other people, animals, or institutions
 are involved; every step below is designed to be run by one person,
 asynchronously, on the owner's own schedule.
-**Status:** PRE-REGISTRATION DRAFT. Nothing below has been run. All numbers in
-§9 are *criteria*, not results. No data exists yet except engineering-validation
-logs. This document should be committed (and dated) **before** the baseline
+**Status:** PRE-REGISTRATION DRAFT. This protocol has not been run. All numbers in
+§9 are *criteria*, not results. No data exists yet from this protocol.
+**Prior exposure:** an informal two-week trial came first (see the README): one
+week stationary with treats on, then one week with mobile drive and `GUARD`. It had
+no control and is not part of this study, but Shifu already knows the robot, so
+the baseline below is not a first-contact baseline. This document should be committed (and dated) **before** the baseline
 week begins - that commit is the pre-registration.
 
 ---
