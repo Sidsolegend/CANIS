@@ -805,6 +805,8 @@ def detect():
     # (contract §3: "logs them on the existing zone_seen event"). Nulls are
     # skipped so legacy ArUco rows stay byte-identical to before.
     extras = {k: v for k, v in meta.items() if v is not None}
+    if "ts" in extras:                       # the node's clock; the log keeps its own "ts"
+        extras["capture_ts"] = extras.pop("ts")
     events.log("zone_seen", zone=zone, **extras)
     return jsonify({"ok": True})
 

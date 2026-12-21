@@ -214,4 +214,7 @@ EVENT_CSV_FIELDS = [
     "ts", "iso", "session_id", "type",
     "from", "to", "arousal", "reward_count", "jam_count",
     "zone", "gap_sec", "uptime_sec",
+    "dog_present", "bearing_deg", "distance_m", "confidence", "node_id", "capture_ts",
+    "duration_s", "peak_db", "barks", "accepted", "ok",
+    "source", "fw", "observe_only", "exposure_level",
 ]
