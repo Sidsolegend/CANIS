@@ -1316,6 +1316,11 @@ void serviceRoam(unsigned long now) {
     return;
   }
 
+  // pollCommand() and reportToPi() skip while a leg runs [OPT-10]. Between legs, stay stopped for one loop pass
+  // when a poll is due, or back-to-back legs would starve them and the robot would never see him while moving.
+  // Not while the Pi is in backoff: no poll is coming then.
+  if (!moveCmd[0] && (long)(now - postBackoffUntil) >= 0 && now - lastPoll >= CANIS_POLL_MS) return;
+
   // --- Shifu engaged (marker in view) -> reward + flee ---
   if (visionActive) {
     if (patrolMode) { patrolMode = false; Serial.println("  [PLAY] Shifu spotted - treat + flee"); }
