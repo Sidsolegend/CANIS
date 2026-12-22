@@ -4,6 +4,8 @@
 
 A small robot that gives my dog treats for calm behaviour.
 
+**[Drive it in 3D in your browser](https://sidbansal.me/projects/canis-sim.html)**
+
 ![CANIS as it runs today](docs/images/06-final-robot.jpg)
 
 *The current robot: a Meccano frame, an ESP32 and an Arduino on a breadboard, an ESP32-CAM on top, and three ultrasonic sensors at the front.*
